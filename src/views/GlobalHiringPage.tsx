@@ -1,18 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageHero, Reveal } from "../components/site/Reveal";
+"use client";
+
+import Link from "next/link";
+import { PageHero, Reveal } from "@/components/site/Reveal";
 import { ArrowRight } from "lucide-react";
 
-export const Route = createFileRoute("/global-hiring")({
-  head: () => ({
-    meta: [
-      { title: "Global Hiring — HireNest Global" },
-      { name: "description", content: "Employer-of-record, visa sponsorship and cross-border placement programs across seven international markets." },
-      { property: "og:title", content: "Global Hiring — HireNest Global" },
-      { property: "og:description", content: "Hire anywhere. Compliantly. In 48 hours." },
-    ],
-  }),
-  component: GlobalHiring,
-});
 
 const REGIONS = [
   { c: "United States", h: "San Francisco · New York · Austin", n: "Tech, finance, life sciences. H-1B, O-1, L-1 sponsorship." },
@@ -23,7 +14,7 @@ const REGIONS = [
   { c: "Australia", h: "Sydney · Melbourne", n: "TSS 482, ENS 186 and Global Talent Independent program." },
 ];
 
-function GlobalHiring() {
+export default function GlobalHiringPage() {
   return (
     <main>
       <PageHero
@@ -65,7 +56,7 @@ function GlobalHiring() {
                 <p className="mt-5 max-w-xl mx-auto text-muted-foreground">
                   Submit your profile to our confidential talent network. We'll match you with leadership and senior opportunities worldwide.
                 </p>
-                <Link to="/contact" className="mt-8 inline-flex items-center gap-2 btn-gold rounded-full px-8 py-3.5 text-sm font-medium">
+                <Link href="/contact" className="mt-8 inline-flex items-center gap-2 btn-gold rounded-full px-8 py-3.5 text-sm font-medium">
                   Find Jobs <ArrowRight size={16} />
                 </Link>
               </div>

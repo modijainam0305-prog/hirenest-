@@ -1,18 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { PageHero, Reveal } from "../components/site/Reveal";
+"use client";
+
+import { PageHero, Reveal } from "@/components/site/Reveal";
 import { Star } from "lucide-react";
 
-export const Route = createFileRoute("/testimonials")({
-  head: () => ({
-    meta: [
-      { title: "Testimonials — HireNest Global" },
-      { name: "description", content: "What founders, CHROs and global hiring leaders say about partnering with HireNest Global." },
-      { property: "og:title", content: "Testimonials — HireNest Global" },
-      { property: "og:description", content: "Trusted by Fortune 500 leaders and scaling unicorns." },
-    ],
-  }),
-  component: Testimonials,
-});
 
 const TESTIMONIALS = [
   { q: "HireNest closed our VP Engineering search in twenty-three days. The shortlist was the best I've seen in fifteen years of hiring.", a: "Sarah Lindqvist", r: "Chief People Officer, Global Fintech (London)" },
@@ -23,7 +13,7 @@ const TESTIMONIALS = [
   { q: "From mandate to offer-letter in nineteen days for a Group CFO. They redefined what is possible.", a: "Amira Khalil", r: "Chair, Family Office (Dubai)" },
 ];
 
-function Testimonials() {
+export default function TestimonialsPage() {
   return (
     <main>
       <PageHero

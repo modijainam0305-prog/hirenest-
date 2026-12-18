@@ -1,11 +1,9 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import earthAsset from "../../assets/earth-bluemarble.jpg.asset.json";
-import earth from "../../assets/earth-bluemarble.jpg";
-import cloud from "../../assets/earth-clouds.png";
-import cloudsAsset from "../../assets/earth-clouds.png.asset.json";
-const earthMap = earth;
-const cloudsMap = cloud;
+const earthMap = "/assets/earth-bluemarble.jpg";
+const cloudsMap = "/assets/earth-clouds.png";
 
 type City = { name: string; lat: number; lon: number };
 const CITIES: City[] = [

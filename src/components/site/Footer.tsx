@@ -1,7 +1,6 @@
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { Facebook, Instagram, Linkedin } from "lucide-react";
-import logoAsset from "../../assets/hirenest-logo-mark.png.asset.json";
-import logo from "../../assets/logo.png";
+const logo = "/assets/logo.png";
 
 const socials = [
   {
@@ -61,10 +60,10 @@ export function Footer() {
           <div>
             <h4 className="text-xs uppercase tracking-[0.2em] text-gold mb-4">Explore</h4>
             <ul className="space-y-2.5 text-sm text-muted-foreground">
-              <li><Link to="/about" className="hover:text-foreground">About</Link></li>
-              <li><Link to="/services" className="hover:text-foreground">Services</Link></li>
-              <li><Link to="/industries" className="hover:text-foreground">Industries</Link></li>
-              <li><Link to="/global-hiring" className="hover:text-foreground">Global Hiring</Link></li>
+              <li><Link href="/about" className="hover:text-foreground">About</Link></li>
+              <li><Link href="/services" className="hover:text-foreground">Services</Link></li>
+              <li><Link href="/industries" className="hover:text-foreground">Industries</Link></li>
+              <li><Link href="/global-hiring" className="hover:text-foreground">Global Hiring</Link></li>
             </ul>
           </div>
 

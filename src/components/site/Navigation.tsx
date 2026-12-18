@@ -1,8 +1,10 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import logoAsset from "../../assets/hirenest-logo-mark.png.asset.json";
-import logo from "../../assets/logo.png";
+const logo = "/assets/logo.png";
 
 const links = [
   { to: "/", label: "Home" },
@@ -17,6 +19,9 @@ const links = [
 export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const isActive = (to: string) =>
+    to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(to + "/");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -37,7 +42,7 @@ export function Navigation() {
             scrolled ? "glass-strong" : "glass"
           }`}
         >
-          <Link to="/" className="flex items-center gap-2.5 group" aria-label="HireNest Global">
+          <Link href="/" className="flex items-center gap-2.5 group" aria-label="HireNest Global">
             <img
               src={logo}
               alt="HireNest Global"
@@ -52,10 +57,10 @@ export function Navigation() {
             {links.map((l) => (
               <Link
                 key={l.to}
-                to={l.to}
-                className="px-3.5 py-1.5 text-[13px] tracking-wide text-muted-foreground hover:text-foreground transition-colors rounded-full"
-                activeProps={{ className: "text-gold" }}
-                activeOptions={{ exact: l.to === "/" }}
+                href={l.to}
+                className={`px-3.5 py-1.5 text-[13px] tracking-wide hover:text-foreground transition-colors rounded-full ${
+                  isActive(l.to) ? "text-gold" : "text-muted-foreground"
+                }`}
               >
                 {l.label}
               </Link>
@@ -64,7 +69,7 @@ export function Navigation() {
 
           <div className="hidden lg:block">
             <Link
-              to="/contact"
+              href="/contact"
               className="btn-gold rounded-full px-5 py-2 text-[13px] font-medium"
             >
               Get Started
@@ -85,10 +90,11 @@ export function Navigation() {
             {links.map((l) => (
               <Link
                 key={l.to}
-                to={l.to}
+                href={l.to}
                 onClick={() => setOpen(false)}
-                className="px-4 py-2.5 text-sm text-muted-foreground hover:text-gold rounded-lg"
-                activeProps={{ className: "text-gold" }}
+                className={`px-4 py-2.5 text-sm hover:text-gold rounded-lg ${
+                  isActive(l.to) ? "text-gold" : "text-muted-foreground"
+                }`}
               >
                 {l.label}
               </Link>

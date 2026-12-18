@@ -1,12 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
+"use client";
+
 import { useState, type FormEvent, type ReactNode } from "react";
-import { PageHero, Reveal } from "../components/site/Reveal";
-import { Magnetic } from "../components/site/MagneticButton";
+import { PageHero, Reveal } from "@/components/site/Reveal";
+import { Magnetic } from "@/components/site/MagneticButton";
 import {
   EMAILJS_PUBLIC_KEY,
   EMAILJS_SERVICE_ID,
   EMAILJS_TEMPLATE_ID,
-} from "../lib/emailjs";
+} from "@/lib/emailjs";
 import {
   Mail,
   Phone,
@@ -21,17 +22,6 @@ import {
   ChevronDown,
 } from "lucide-react";
 
-export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact — HireNest Global" },
-      { name: "description", content: "Start a recruitment mandate or join our confidential talent network. Offices in USA, UK, UAE, and Canada." },
-      { property: "og:title", content: "Contact HireNest Global" },
-      { property: "og:description", content: "Let's start a conversation." },
-    ],
-  }),
-  component: Contact,
-});
 
 const TOPICS = [
   "Recruitment",
@@ -56,7 +46,7 @@ const COUNTRIES = [
 const fieldClass =
   "w-full bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground/45 outline-none transition duration-300 hover:border-white/20 focus:border-[oklch(0.82_0.14_85_/_0.55)] focus:bg-white/[0.06] focus:shadow-[0_0_0_4px_oklch(0.82_0.14_85_/_0.08)] disabled:opacity-50";
 
-function Contact() {
+export default function ContactPage() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [topic, setTopic] = useState("");
@@ -86,7 +76,7 @@ function Contact() {
     const publicKey = EMAILJS_PUBLIC_KEY;
 
     if (!serviceId || !templateId || !publicKey) {
-      console.error("EmailJS env vars are missing. Set VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, and VITE_EMAILJS_PUBLIC_KEY.");
+      console.error("EmailJS env vars are missing. Set NEXT_PUBLIC_EMAILJS_SERVICE_ID, NEXT_PUBLIC_EMAILJS_TEMPLATE_ID, and NEXT_PUBLIC_EMAILJS_PUBLIC_KEY.");
       setErrorMessage("EmailJS is not configured. Check the environment variables.");
       setStatus("error");
       return;
@@ -120,11 +110,15 @@ function Contact() {
     } catch (err) {
       console.error("EmailJS send failed:", err);
       const text = err && typeof err === "object" && "text" in err ? String(err.text) : "";
-      const needsReconnect = /invalid grant|reconnect your gmail/i.test(text);
+      // Problems with the EmailJS account setup (expired Gmail access, a bad
+      // "To Email" in the template, etc.) can't be fixed by the visitor, so show
+      // a friendly fallback instead of EmailJS's technical message.
+      const isSetupProblem =
+        /invalid grant|reconnect your gmail|recipients address|template|service|public key|user id/i.test(text);
       setErrorMessage(
-        needsReconnect
+        isSetupProblem
           ? "Mail delivery is temporarily unavailable. Please email us directly at info@hirenestgloball.com."
-          : text || "Something went wrong. Please try again or email us directly.",
+          : "Something went wrong. Please try again or email us directly at info@hirenestgloball.com.",
       );
       setStatus("error");
     }
@@ -201,7 +195,6 @@ function Contact() {
                       autoComplete="tel"
                       placeholder="+1 555 000 0000"
                       icon={<Phone size={15} strokeWidth={1.6} />}
-                      required
                       disabled={status === "sending"}
                     />
                     <div>

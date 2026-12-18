@@ -1,25 +1,16 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { ArrowRight, Globe2, Briefcase, Users, TrendingUp, Award, Sparkles, Quote } from "lucide-react";
-import { EarthHero } from "../components/site/EarthHero";
-import { Particles, LightBeams } from "../components/site/Particles";
-import { Reveal } from "../components/site/Reveal";
-import { Counter } from "../components/site/Counter";
-import { Magnetic, TiltCard } from "../components/site/MagneticButton";
-import { WorldMap } from "../components/site/WorldMap";
+import { EarthHero } from "@/components/site/EarthHero";
+import { Particles, LightBeams } from "@/components/site/Particles";
+import { Reveal } from "@/components/site/Reveal";
+import { Counter } from "@/components/site/Counter";
+import { Magnetic, TiltCard } from "@/components/site/MagneticButton";
+import { WorldMap } from "@/components/site/WorldMap";
 
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "HireNest Global — Connecting Global Talent with World-Class Companies" },
-      { name: "description", content: "Premium international recruitment, executive search, contract staffing, C2C, payroll, and global hiring across seven continents." },
-      { property: "og:title", content: "HireNest Global — Premium International Recruitment" },
-      { property: "og:description", content: "Connecting world-class companies with elite global talent." },
-    ],
-  }),
-  component: Home,
-});
 
 const COUNTRIES = ["USA", "Canada", "United Kingdom", "Germany", "UAE", "Australia"];
 
@@ -45,7 +36,7 @@ const TESTIMONIALS = [
   { q: "Cross-border hiring across UAE, Germany and the United Kingdom — handled with a single point of contact. Effortless.", a: "VP, Global Talent", c: "Industrial Holding Group" },
 ];
 
-function Home() {
+export default function HomePage() {
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const heroY = useTransform(scrollYProgress, [0, 1], [0, 220]);
@@ -121,7 +112,7 @@ function Home() {
             >
               <Magnetic>
                 <Link
-                  to="/contact"
+                  href="/contact"
                   className="group inline-flex items-center gap-2 btn-royal rounded-full px-7 py-3.5 text-sm font-medium"
                 >
                   Hire Talent
@@ -130,7 +121,7 @@ function Home() {
               </Magnetic>
               <Magnetic>
                 <Link
-                  to="/global-hiring"
+                  href="/global-hiring"
                   className="group inline-flex items-center gap-2 btn-ghost-glass rounded-full px-7 py-3.5 text-sm font-medium"
                 >
                   Find Jobs
@@ -375,12 +366,12 @@ function Home() {
                 </p>
                 <div className="mt-10 flex flex-wrap gap-4 justify-center">
                   <Magnetic>
-                    <Link to="/contact" className="btn-gold rounded-full px-8 py-3.5 text-sm font-medium inline-flex items-center gap-2">
+                    <Link href="/contact" className="btn-gold rounded-full px-8 py-3.5 text-sm font-medium inline-flex items-center gap-2">
                       Start a Mandate <ArrowRight size={16} />
                     </Link>
                   </Magnetic>
                   <Magnetic>
-                    <Link to="/services" className="btn-ghost-glass rounded-full px-8 py-3.5 text-sm font-medium">
+                    <Link href="/services" className="btn-ghost-glass rounded-full px-8 py-3.5 text-sm font-medium">
                       Explore Services
                     </Link>
                   </Magnetic>

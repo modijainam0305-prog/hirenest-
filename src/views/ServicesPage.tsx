@@ -1,18 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Users, Award, Briefcase, Sparkles, TrendingUp, Globe2 } from "lucide-react";
-import { PageHero, Reveal } from "../components/site/Reveal";
+"use client";
 
-export const Route = createFileRoute("/services")({
-  head: () => ({
-    meta: [
-      { title: "Services — HireNest Global" },
-      { name: "description", content: "Recruitment, executive search, contract staffing, C2C, payroll and global hiring delivered with white-glove precision." },
-      { property: "og:title", content: "Services — HireNest Global" },
-      { property: "og:description", content: "Six recruitment disciplines, one global standard." },
-    ],
-  }),
-  component: Services,
-});
+import { Users, Award, Briefcase, Sparkles, TrendingUp, Globe2 } from "lucide-react";
+import { PageHero, Reveal } from "@/components/site/Reveal";
+
 
 const SERVICES = [
   { icon: Users, t: "Recruitment", d: "Permanent placements across mid- and senior-level engineering, product, design, sales, finance and operations.", bullets: ["Curated shortlists in 7–14 days", "90-day replacement guarantee", "Dedicated senior consultant"] },
@@ -23,7 +13,7 @@ const SERVICES = [
   { icon: Globe2, t: "Global Hiring", d: "Employer-of-record, visa sponsorship and cross-border placement programs.", bullets: ["Hire anywhere in 48 hours", "180+ supported jurisdictions", "Relocation & onboarding"] },
 ];
 
-function Services() {
+export default function ServicesPage() {
   return (
     <main>
       <PageHero

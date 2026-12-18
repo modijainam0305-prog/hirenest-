@@ -1,7 +1,8 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import logoAsset from "../../assets/hirenest-logo-mark.png.asset.json";
-import logo from "../../assets/logo.png";
+const logo = "/assets/logo.png";
 
 export function LoadingScreen() {
   const [done, setDone] = useState(false);

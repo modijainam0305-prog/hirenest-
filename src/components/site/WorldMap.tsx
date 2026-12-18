@@ -1,6 +1,8 @@
+"use client";
+
 import type { CSSProperties } from "react";
 import { motion } from "framer-motion";
-import worldSvg from "../../assets/world-equirect.svg?raw";
+import worldSvg from "@/assets/world-equirect-svg";
 
 // Equirectangular: lng [-180,180] → x%, lat [90,-90] → y%
 const project = (lat: number, lng: number) => ({

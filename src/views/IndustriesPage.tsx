@@ -1,18 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Cpu, Building2, HeartPulse, Banknote, Factory, ShoppingBag, Plane, Rocket } from "lucide-react";
-import { PageHero, Reveal } from "../components/site/Reveal";
+"use client";
 
-export const Route = createFileRoute("/industries")({
-  head: () => ({
-    meta: [
-      { title: "Industries — HireNest Global" },
-      { name: "description", content: "Specialist recruitment across technology, finance, healthcare, energy, retail, aviation, manufacturing and venture-backed startups." },
-      { property: "og:title", content: "Industries — HireNest Global" },
-      { property: "og:description", content: "Deep specialisation across eight global sectors." },
-    ],
-  }),
-  component: Industries,
-});
+import { Cpu, Building2, HeartPulse, Banknote, Factory, ShoppingBag, Plane, Rocket } from "lucide-react";
+import { PageHero, Reveal } from "@/components/site/Reveal";
+
 
 const INDUSTRIES = [
   { icon: Cpu, t: "Technology & AI", d: "Engineers, founders and machine-learning leaders building the next platforms." },
@@ -25,7 +15,7 @@ const INDUSTRIES = [
   { icon: Rocket, t: "Venture-Backed Startups", d: "Founding teams, key operators and exec hires from seed to IPO." },
 ];
 
-function Industries() {
+export default function IndustriesPage() {
   return (
     <main>
       <PageHero

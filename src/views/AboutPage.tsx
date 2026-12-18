@@ -1,17 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { PageHero, Reveal } from "../components/site/Reveal";
+"use client";
 
-export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About — HireNest Global" },
-      { name: "description", content: "A boutique international recruitment firm building bridges between elite talent and the world's most ambitious companies." },
-      { property: "og:title", content: "About HireNest Global" },
-      { property: "og:description", content: "Boutique global recruitment with white-glove execution." },
-    ],
-  }),
-  component: About,
-});
+import { PageHero, Reveal } from "@/components/site/Reveal";
+
 
 const VALUES = [
   { t: "Discretion", d: "Confidentiality is the foundation of every executive engagement." },
@@ -20,7 +10,7 @@ const VALUES = [
   { t: "Reach", d: "Local consultants on the ground in seven of the world's busiest hiring markets." },
 ];
 
-function About() {
+export default function AboutPage() {
   return (
     <main>
       <PageHero
